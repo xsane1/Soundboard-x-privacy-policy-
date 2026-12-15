@@ -63,19 +63,19 @@ footer {
 <h1>Soundboard X Privacy Policy</h1>
 
 <p class="updated">
-AudioXpert | Last updated: 2 December 2026
+AudioXpert | Last updated: 15 December 2026
 </p>
 
 <h2>1. About this policy</h2>
 
 <p>
-Soundboard X is developed by AudioXpert. This policy explains how information is handled when you use the Android app, its advertising features, or contact us.
+Soundboard X (Android package com.soundboardx) is developed by AudioXpert. This policy explains how information is handled in the Android app, advertising services, and support communications. A separate section describes restricted internal-test features where enabled. Soundboard X does not offer user account creation or sign-in.
 </p>
 
 <h2>2. Audio files and local settings</h2>
 
 <p>
-The app accesses audio files you choose through the Android file picker or the optional All Audio library. If you grant audio access, the app reads the Android media index (audio names, folder locations, dates and durations) locally to help you find and preview sounds. You can deny or revoke this permission and continue using Browse Folders. Preview copies are temporary.
+The app accesses audio files you choose through the Android file picker or the optional All Audio library. The library requests Android Music and audio access (READ_MEDIA_AUDIO on Android 13 and later, or READ_EXTERNAL_STORAGE on supported older versions) to find audio on your device. This access is used for audio selection and playback, not advertising. If you grant audio access, the app reads the Android media index (audio names, folder locations, dates and durations) locally to help you find and preview sounds. You can deny or revoke this permission and continue using Browse Folders. Preview copies are temporary.
 </p>
 
 <p>
@@ -101,7 +101,7 @@ Soundboard X integrates Google AdMob and the Google User Messaging Platform (UMP
 </p>
 
 <p>
-Google Mobile Ads may collect and share this information automatically with Google and applicable advertising partners for advertising, measurement, analytics, service performance, fraud prevention and legal compliance.
+Google Mobile Ads may automatically collect and share approximate location (derived from IP address), app interactions (such as launches, taps and ad views), crash logs, other diagnostic and performance information (such as startup time and hangs), and device or other identifiers (including the Android advertising ID and App Set ID, and other identifiers where applicable) with Google and applicable advertising partners. These data are used for advertising and marketing, measurement and analytics, fraud prevention, security and compliance. App Set ID is used for permitted essential purposes such as analytics and fraud prevention, not personalized advertising or ad measurement. The app does not request precise GPS location for advertising. The Google SDK may collect data even though AudioXpert does not receive individual advertising records.
 </p>
 
 <p>
@@ -119,7 +119,7 @@ Where Google requires a privacy message, the app uses UMP to request and manage 
 </p>
 
 <p>
-Android advertising settings also allow you to manage available advertising identifier and personalization controls. Audio playback and local banks can be used without internet access; online advertising and consent services require a connection.
+Android advertising settings also allow you to manage available advertising identifier and personalization controls, including resetting or deleting the advertising ID where supported. Changing advertising personalization or deleting an advertising ID does not necessarily stop all SDK data collection or erase historical records. See Google's privacy controls below. Audio playback and local banks can be used without internet access; online advertising and consent services require a connection.
 </p>
 
 <h2>5. Retention and deletion</h2>
@@ -137,7 +137,7 @@ Clearing app storage or uninstalling removes local app copies, subject to separa
 </p>
 
 <p>
-Google handles advertising and consent information under its own retention and deletion practices; see the Google Privacy Policy linked below.
+Google handles advertising, consent and Firebase information under its own retention and deletion practices; see the Google and Firebase privacy links below. AudioXpert does not have a general in-app or server-side facility to delete individual advertising records held by Google, and does not claim that all collected data is automatically deleted within 90 days. Users can manage available Google privacy controls separately.
 </p>
 
 <p>
@@ -149,20 +149,24 @@ If you contact AudioXpert by email, your email address and any information you c
 </p>
 
 <p>
-You may contact us to request access, correction or deletion of information we hold, subject to applicable law.
+You may contact us about access, correction or deletion of information we actually hold, such as support correspondence, subject to applicable law. Support correspondence is retained as needed to resolve requests or meet legal obligations. This contact option does not provide deletion of all SDK data held by Google.
 </p>
 
 <h2>6. Security and third-party services</h2>
 
 <p>
-The app stores its local files in Android app storage. Google Mobile Ads uses encrypted transport for SDK data. No storage or transmission system can be guaranteed completely secure.
+The app stores its local files in Android app storage. Google Mobile Ads and Firebase Remote Config use encrypted network transport (HTTPS/TLS). User-exported ZIP backups are not encrypted by the app; protect them and delete external copies separately when no longer needed. No storage or transmission system can be guaranteed completely secure.
 </p>
 
 <p>
 Links to Instagram, YouTube and Google open external services governed by their own policies. If you email us, your email provider also handles the message.
 </p>
 
-<h2>7. Changes and contact</h2>
+<h2>7. Restricted internal-test premium verification</h2>
+<p>Some restricted test versions include optional online verification for premium features. This is not a requirement for ordinary local audio playback and does not mean server-verified premium access is enabled in the public production app. When the verification or diagnostic feature is enabled, the app generates a random installation-specific credential and session identifier and obtains a Google Play Integrity token. It sends the necessary verification information over HTTPS to an AudioXpert backend hosted on Cloudflare Workers. Google Play Integrity processes app and device integrity signals to help verify genuine installations; the backend sends the integrity token to Google for validation. These checks are used for app functionality, security and fraud prevention, not for audio profiling or personalized advertising.</p>
+<p>In server-verified reward tests, Google AdMob can send signed reward callbacks containing a reward transaction identifier, session identifier, reward details and timestamp. The backend uses Cloudflare D1 to retain a hashed installation identifier, session and reward transaction records, verification-related timestamps and premium access expiry/extension status to authorize rewards, prevent duplicate claims and diagnose abuse. Network service providers may also process IP addresses and technical request information when delivering these services. Selected audio, sound banks and pad settings are not sent to this backend. The installation credential is not a Soundboard X user account.</p>
+<p>Reward sessions and premium access have expiry times, but expiry does not itself delete database records. Automatic deletion of those records is not currently implemented in the test code; records may remain until manually removed. Contact the privacy address below for questions or requests concerning test data held by AudioXpert. Google and Cloudflare handle their own service data according to their applicable terms and privacy notices. The retention and deletion process will be reviewed before a public release of server-verified premium access.</p>
+<h2>8. Changes and contact</h2>
 
 <p>
 We may update this policy when app features or data practices change. The updated policy will be made available in the app and its published policy page.
@@ -189,6 +193,10 @@ How Google uses information from sites or apps that use its services
 </a>
 </p>
 
+<p><a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a></p>
+<p><a href="https://myaccount.google.com/data-and-privacy">Google privacy controls</a></p>
+<p><a href="https://developer.android.com/google/play/integrity/terms">Google Play Integrity data safety information</a></p>
+<p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></p>
 <footer>
 Soundboard X | AudioXpert
 </footer>
